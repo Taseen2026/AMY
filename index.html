@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Amy ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --rose-gold: #e8a7a1;
+            --deep-blush: #e56b6f;
+            --cream: #fffaf6;
+            --dark-text: #4a3735;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--cream);
+            color: var(--dark-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(229, 107, 111, 0.2);
+            animation: float Up 6s linear infinite;
+            z-index: 1;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(229, 107, 111, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 183, 178, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: var(--deep-blush);
+            animation: pulse 2s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--deep-blush);
+            margin-bottom: 15px;
+            font-family: 'Palatino', 'Georgia', serif;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: var(--dark-text);
+        }
+
+        .letter-box {
+            background-color: var(--cream);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--rose-gold);
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            background-color: var(--deep-blush);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(225, 107, 111, 0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .btn:hover {
+            background-color: #d1565a;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(225, 107, 111, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Hidden Message Style */
+        .hidden-message {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s ease-out;
+            margin-top: 0;
+            line-height: 1.6;
+            color: var(--dark-text);
+        }
+
+        .hidden-message.reveal {
+            max-height: 200px;
+            margin-top: 25px;
+            border-top: 1px dashed var(--rose-gold);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart-icon">❤️</div>
+        <h1>Thank You, Amy</h1>
+        <h2>You make every day brighter.</h2>
+        
+        <div class="letter-box">
+            "Just a little reminder of how incredibly grateful I am to have you in my life. Thank you for your love, care, support and for simply being the amazing person you are. You mean the world to me."
+        </div>
+
+        <button class="btn" onclick="revealSurprise()">Click for a little more love</button>
+
+        <div class="hidden-message" id="surprise">
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--deep-blush);">I love you to the moon and back! 🌙✨</p>
+            <p style="margin-top: 10px;">Thank you for being my person.</p>
+        </div>
+    </div>
+
+    <script>
+        // Function to create floating background hearts
+        function createHearts() {
+            const symbols = ['❤️', '💖', '💝', '💕'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-bg');
+                    heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // between 4-7s
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px'; // between 15-30px
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation ends
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }, i * 300);
+            }
+        }
+
+        // Keep generating hearts periodically
+        setInterval(createHearts, 4000);
+        createHearts(); // Initial trigger
+
+        // Button click interaction
+        function revealSurprise() {
+            const message = document.getElementById('surprise');
+            message.classList.toggle('reveal');
+            
+            const btn = document.querySelector('.btn');
+            if (message.classList.contains('reveal')) {
+                btn.innerText = "Close";
+                // Extra burst of hearts when clicked
+                createHearts();
+            } else {
+                btn.innerText = "Click for a little more love";
+            }
+        }
+    </script>
+</body>
+</html>
